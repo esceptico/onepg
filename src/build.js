@@ -39,14 +39,24 @@ const AUTOFIT_SCRIPT = `
     var root = document.documentElement;
     var orig = vars.map(function(v) { return parseFloat(getComputedStyle(root).getPropertyValue(v.n)) || 0; });
 
-    for (var i = 0; i < 6; i++) {
-      if (el.scrollHeight <= target) break;
-      var ratio = target / el.scrollHeight;
+    function apply(k) {
       vars.forEach(function(v, idx) {
-        var cur = parseFloat(getComputedStyle(root).getPropertyValue(v.n)) || orig[idx];
-        var val = Math.max(v.min, cur * ratio);
+        var val = Math.max(v.min, orig[idx] * k);
         root.style.setProperty(v.n, v.px ? val + 'px' : val);
       });
+    }
+
+    // Find the largest uniform scale k <= 1 that fits. Shrinking by the
+    // height ratio in one step overshoots (text rewraps into fewer lines than
+    // expected) and left the page underfilled, so binary-search k instead.
+    if (el.scrollHeight > target) {
+      var lo = 0, hi = 1;
+      for (var i = 0; i < 16; i++) {
+        var mid = (lo + hi) / 2;
+        apply(mid);
+        if (el.scrollHeight <= target) lo = mid; else hi = mid;
+      }
+      apply(lo);
     }
 
     // Store diagnostics
