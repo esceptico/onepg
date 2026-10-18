@@ -1,0 +1,152 @@
+personal:
+  name: "Timur Ganiev"
+  # location: "Yerevan, Armenia"
+  email: "ganiev.tmr@gmail.com"
+  github: "github.com/esceptico"
+  linkedin: "linkedin.com/in/esceptico"
+  phone: ""
+  personal_site: "timganiev.com"
+
+summary: >-
+  Research engineer focused on agent harnesses, reliability, and long-horizon work. Building Arden,
+  a local-first desktop and mobile personal assistant with shared context across conversations, used daily
+  for personal tasks, ML experiments, and research. Previously worked on agent reliability and memory at Dex.
+  Research interests include continual learning, reinforcement learning, alignment, and mechanistic interpretability.
+
+experience:
+  - company: "Dex"
+    roles:
+      - title: "Research Engineer"
+        dates:
+          start: "Apr 2026"
+          end: "Jul 2026"
+        bullets:
+          - "Worked on long-term memory, long-horizon agents, and continual learning in token space."
+          - "Developed multi-account integrations and improved reliability and observability across production agent automations."
+  - company: "Adgentic"
+    roles:
+      - title: "Research Engineer"
+        dates:
+          start: "Mar 2026"
+          end: "Apr 2026"
+        bullets:
+          - "Developed multi-agent systems with supervisor routing, context isolation, message compaction, streaming tool execution, tracing, and visual analysis."
+          - "Created an internal agent that audited other agents and prompts, identified inconsistencies, and recommended fixes."
+  - company: "Replika"
+    roles:
+      - title: "Lead Machine Learning Engineer"
+        dates:
+          start: "Oct 2022"
+          end: "Dec 2025"
+        bullets:
+          - "Co-led a complete rebuild of Replika's AI stack, spanning conversational architecture, memory and retrieval, context construction, tool use, post-training, safety, and self-hosted inference."
+          - "Led 6-8 ML engineers and shipped 10+ production experiments; DPO-trained models produced statistically significant gains in A/B tests (p<0.017)."
+          - "Scaled Llama and Qwen inference to 100+ RPS, cut P95 latency by about 40%, and developed a safety classifier with 93.8% F1."
+  - company: "Embedika"
+    roles:
+      - title: "Machine Learning Engineer"
+        dates:
+          start: "Feb 2022"
+          end: "Sep 2022"
+        bullets:
+          - "Developed computer-vision systems for image similarity, background removal, cropping, quality assessment, and product categorization."
+          - "Created an active-learning annotation service and a multimodal toxic-content classifier with 94% F1."
+  - company: "Sber"
+    roles:
+      - title: "Machine Learning Engineer"
+        dates:
+          start: "Jan 2020"
+          end: "Feb 2022"
+        bullets:
+          - "Led four engineers across three NLP projects from research through production."
+          - "Improved a multitask text classifier to 93% F1 and reduced inference cost by 80% through distillation, ONNX, and INT8 quantization."
+
+projects:
+  - name: "Arden"
+    description: "Personal agent"
+    dates:
+      start: "2025"
+      end: "Present"
+    bullets:
+      - "Built a local-first desktop and mobile assistant with shared context across conversations and ongoing work; used daily for personal tasks, ML experiments, and research."
+      - "Engineered a custom TypeScript agent loop for continuity and user-controlled autonomy, including interruption handling, policy inheritance between agents, and self-review of actual task outcomes."
+    links:
+      github: "github.com/esceptico/arden"
+      website: "fromarden.com"
+  - name: "Margin"
+    description: "Shared whiteboard for agents"
+    dates:
+      start: "2026"
+      end: "Present"
+    bullets:
+      - "Built an iPad drawing page that agents read over MCP: users share a drawing or circle strokes to ask about them, and agents reply as notes on the canvas."
+      - "Added a board memory agents read first (purpose, open question, next step, decisions), where only the user accepts decisions; deployed on Cloudflare Workers, D1, and KV with OAuth for agents."
+    links:
+      website: "margin.timganiev.com"
+  - name: "timganiev.com/log"
+    description: "Technical blog"
+    dates:
+      start: "2025"
+      end: "Present"
+    bullets:
+      - "Technical posts and annotated implementations on post-training, agent systems, and interpretability."
+    links:
+      website: "timganiev.com/log"
+
+education:
+  - institution: "Kazan National Research Technical University"
+    degree: "B.S. in Computer Science"
+    dates:
+      start: "Sep 2014"
+      end: "Aug 2018"
+    bullets:
+      - "Thesis: personality-trait prediction from social-media data."
+
+skills:
+  - category: "Agent Systems"
+    items:
+      - "agent runtimes"
+      - "tool execution"
+      - "memory and context"
+      - "evaluation harnesses"
+      - "background workflows"
+      - "Langfuse"
+  - category: "Research Interests"
+    items:
+      - "continual learning"
+      - "reinforcement learning"
+      - "AI safety and alignment"
+      - "mechanistic interpretability"
+  - category: "Post-Training & ML"
+    items:
+      - "PyTorch"
+      - "Transformers"
+      - "DPO"
+      - "RLHF"
+      - "SFT"
+      - "preference modeling"
+      - "safety alignment"
+      - "adversarial evaluation"
+  - category: "Inference & Systems"
+    items:
+      - "vLLM"
+      - "DeepSpeed"
+      - "FSDP"
+      - "quantization"
+      - "distillation"
+      - "distributed serving"
+      - "ONNX Runtime"
+  - category: "Software & Data"
+    items:
+      - "Python"
+      - "TypeScript"
+      - "FastAPI"
+      - "React"
+      - "Electron"
+      - "Docker"
+      - "Redis"
+      - "SQLite"
+      - "Qdrant"
+      - "Neo4j"
+      - "Linux"
+      - "CI/CD"
