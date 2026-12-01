@@ -91,6 +91,22 @@
 
 #let url(value) = if value.starts-with("http") { value } else { "https://" + value }
 #let date-range(d) = d.start + " – " + d.end
+#let rich(s) = {
+  let pat = regex("\[([^\]]+)\]\((https?://[^)]+)\)")
+  let ms = s.matches(pat)
+  if ms.len() == 0 { return s }
+  let out = ()
+  let pos = 0
+  for m in ms {
+    if m.start > pos { out.push(s.slice(pos, m.start)) }
+    let label = m.captures.at(0)
+    let href = m.captures.at(1)
+    out.push(link(href, underline(stroke: 0.45pt + colors.muted, offset: 1.8pt, text(fill: colors.company, weight: 400, label))))
+    pos = m.end
+  }
+  if pos < s.len() { out.push(s.slice(pos)) }
+  out.join()
+}
 
 // ---------------------------------------------------------------------------
 // Page
@@ -179,7 +195,7 @@
       dy: -0.273 * fs.base - d / 2,
       circle(radius: d / 2, fill: colors.bullet, stroke: none),
     ))
-    item
+    rich(item)
   }))
 }))) }
 
@@ -197,7 +213,7 @@
 #let section-for(key, title, body) = if present(key) { section(title, first: key == first-section, body) }
 
 #section-for("summary", "Summary",
-  par(sans(lh: summary-line-height, fill: colors.summary, str(data.at("summary", default: "")).trim())))
+  par(sans(lh: summary-line-height, fill: colors.summary, rich(str(data.at("summary", default: "")).trim()))))
 
 #section-for("experience", "Experience", entries(data.at("experience", default: ()).map(job => stack(
   // Later roles at the same company: 6px above in the CSS, which replaces
@@ -212,10 +228,13 @@
 #section-for("projects", "Projects", entries(data.at("projects", default: ()).map(p => {
   let links = p.at("links", default: (:))
   if links == none { links = (:) }
-  // Website wins over GitHub when both are given; a GitHub-only project
-  // gets the GitHub mark instead of the link icon, like onepg.
-  let (target, mark) = if links.at("website", default: none) != none { (links.website, "link") }
-    else if links.at("github", default: none) != none { (links.github, "github") }
+  // The name links to the website when there is one, else to GitHub. A
+  // project with both also gets a GitHub mark that links to the repo.
+  let website = links.at("website", default: none)
+  let github = links.at("github", default: none)
+  let mark(kind) = box(icon(kind, 0.75 * fs.heading, fill: colors.muted))
+  let (target, kind) = if website != none { (website, "link") }
+    else if github != none { (github, "github") }
     else { (none, none) }
   let name = if target == none { company(p.name) } else {
     // Linked project names inherit the body colour (`.project-name-link`).
@@ -223,8 +242,12 @@
       company(p.name, fill: colors.body)
       " "
       h(2 * px)
-      box(icon(mark, 0.75 * fs.heading, fill: colors.muted))
+      mark(kind)
     })
+    if website != none and github != none {
+      h(5 * px)
+      link(url(github), mark("github"))
+    }
   }
   role-header(name, p.at("description", default: ""), date-range(p.dates), top: 0pt)
   bullets(bullet-texts(p.at("bullets", default: ())))
