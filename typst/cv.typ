@@ -37,14 +37,13 @@
   contact-icon: 13.6 * px,
 )
 #let line-height = calc.max(1.15, 1.34 * k)       // body / headings
-// Bullet and summary lines measured in the Chrome PDF: whole px, not the
-// 12.53px / 15.26px the CSS asked for.
-#let bullet-line-height = 13 * px // bullets, education detail
-#let summary-line-height = 15 * px
-#let skills-line-height = 1.3
+#let body-line-height = 1.28                      // unified across summary, bullets, education, skills
+#let bullet-line-height = body-line-height
+#let summary-line-height = body-line-height
+#let skills-line-height = body-line-height
 #let section-spacing = 16 * k * px
-#let skills-spacing = calc.max(1, 4 * k) * px
-#let entry-gap = 7 * px
+#let skills-spacing = calc.max(2, 4 * k) * px
+#let entry-gap = 8 * k * px
 // Small offsets measured against the Chrome PDF that the CSS box model alone
 // does not explain (Chrome's line boxes for these rows came out taller).
 #let header-extra = 2.8 * px      // below the name/contact header
@@ -187,7 +186,7 @@
 
 #let company(body, fill: colors.company) = display(lh: 1.1, size: fs.heading, weight: 600, fill: fill, body)
 
-#let bullets(items) = if items.len() > 0 { pad(top: 2 * px, stack(spacing: 2 * px, ..items.map(item => {
+#let bullets(items) = if items.len() > 0 { pad(top: 3 * k * px, stack(spacing: 3 * k * px, ..items.map(item => {
   let d = 4.2 * px
   pad(left: 18 * px, sans(lh: bullet-line-height, fill: colors.bullet, {
     box(width: 0pt, place(
@@ -249,7 +248,7 @@
       link(url(github), mark("github"))
     }
   }
-  role-header(name, p.at("description", default: ""), date-range(p.dates), top: 0pt)
+  role-header(name, p.at("description", default: ""), date-range(p.dates))
   bullets(bullet-texts(p.at("bullets", default: ())))
 })))
 

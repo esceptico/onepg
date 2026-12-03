@@ -6,30 +6,24 @@ personal:
   linkedin: "linkedin.com/in/esceptico"
   personal_site: "timganiev.com"
 
-summary: >-
-  ML engineer with 7+ years in production ML and NLP. Previously Lead ML Engineer at Replika, co-leading the AI stack
-  rebuild for 2M+ daily active users. Now building [Arden](https://fromarden.com).
-
 experience:
-  - company: "Independent Research & Engineering"
+  - company: "Arden & Overnight (independent)"
     roles:
       - title: "Research Engineer"
         dates:
-          start: "Dec 2025"
+          start: "2025"
           end: "Present"
         bullets:
-          - "Built and shipped [Arden](https://fromarden.com) ([GitHub](https://github.com/arden-hq/arden-engine)), a local-first personal agent across macOS Electron, SwiftUI iOS, CLI, local server, and self-hosted sync relay, with Markdown wiki memory and a Touch ID credential vault; desktop app shipped Jul 2026."
-          - "Engineered the TypeScript agent runtime: deferred tool search cut prompt context from 56k to 14k tokens, with streaming tool dispatch, background promotion for slow tools, fair read/write locks, and WebSocket steering."
-          - "Developing [Overnight](https://github.com/arden-hq/overnight), a containerized simulated-world eval and RL environment across mail, chat, calendar, shop, and records that grades final state and action traces for unintended changes, with Verifiers, OpenEnv, and Tinker adapters."
-  - company: "Dex (ThirdLayer)"
+          - "Built [Arden](https://fromarden.com) ([GitHub](https://github.com/arden-hq/arden)), an open-source personal agent with a custom TypeScript runtime, persistent memory, and outcome verification for long-horizon tasks."
+          - "Built [Overnight](https://github.com/arden-hq/overnight), a stateful agent evaluation and RL environment for long-horizon tasks."
+  - company: "ThirdLayer"
     roles:
-      - title: "Research Engineer"
+      - title: "Research Engineer, Dex"
         dates:
           start: "Apr 2026"
           end: "Jul 2026"
         bullets:
-          - "Shipped persistent per-automation chat state, browser workflow recording (before/after screenshots across scroll, tab, and navigation), multi-account integrations, and frontier model rollouts for a multi-source AI assistant."
-          - "Built a tool-schema reliability harness and LangSmith trace audit across Calendar, GitHub, Slack, Attio, and Linear that reproduced 7 production schema blockers, and fixed automation incidents including ~3k duplicate chats from hourly runs."
+          - "Worked on long-term memory, long-horizon agents, and continual learning in token space; improved multi-account tool execution and production reliability."
   - company: "Replika"
     roles:
       - title: "Lead Machine Learning Engineer"
@@ -37,9 +31,9 @@ experience:
           start: "Oct 2022"
           end: "Dec 2025"
         bullets:
-          - "Managed 6–8 ML engineers and co-led work on conversational architecture, memory, retrieval, tool use, post-training, safety, and self-hosted serving."
-          - "Built a TRL/PEFT DPO pipeline (feedback instrumentation, evals) and shipped 10+ production A/B experiments."
-          - "Scaled Llama and Qwen serving to 100+ RPS with 40% lower P95 latency; built red-teaming evaluations and trained a safety classifier with uncertainty sampling (93.8% F1)."
+          - "Co-led Replika's AI stack rebuild (2M+ users) and managed 6–8 ML engineers across memory, tool use, post-training, and safety."
+          - "Built the DPO training pipeline (TRL/PEFT) and ran 10+ production A/B experiments."
+          - "Scaled Llama and Qwen serving to 100+ RPS (-40% p95 latency) and built a safety classifier (93.8% F1)."
   - company: "Embedika"
     roles:
       - title: "Machine Learning Engineer"
@@ -47,7 +41,7 @@ experience:
           start: "Feb 2022"
           end: "Sep 2022"
         bullets:
-          - "Built a multimodal toxicity classifier (94% F1), an active-learning annotation service, and computer-vision pipelines for similarity, background removal, and categorization."
+          - "Built a multimodal toxicity classifier (94% F1), an active-learning annotation service, and computer-vision pipelines."
   - company: "Sber"
     roles:
       - title: "Machine Learning Engineer"
@@ -55,8 +49,8 @@ experience:
           start: "Jan 2020"
           end: "Feb 2022"
         bullets:
-          - "Led 4 engineers across 3 NLP projects from research to production."
-          - "Cut multitask text classifier inference cost by 80% with distillation, ONNX Runtime, and INT8 quantization."
+          - "Led 4 engineers across 3 production NLP projects from research through deployment."
+          - "Improved a multitask text classifier to 93% F1 and cut inference cost by 80% with distillation, ONNX, and INT8 quantization."
   - company: "Advanced.Careers"
     roles:
       - title: "Data Scientist"
@@ -66,6 +60,18 @@ experience:
         bullets:
           - "Built resume and job-posting parsers, raising CV upload conversion by 10%."
 
+projects:
+  - name: "timganiev.com/log"
+    description: "Independent ML research"
+    dates:
+      start: "2025"
+      end: "Present"
+    bullets:
+      - "[Concept Blind Spots](https://timganiev.com/log/blindspot): making Qwen3-4B and Qwen3.5-4B answer as if they never learned a topic at inference time (85% of target questions broken, 8% collateral, via neuron ablation and Jacobian lens)."
+      - "[Voice Interaction Models](https://timganiev.com/log/interaction): fine-tuned Gemma 4 E4B so a voice agent listens continuously and starts, updates, or drops tasks mid-sentence (LoRA SFT + GRPO; cut live TTFT from ~486 ms to ~131 ms)."
+    links:
+      website: "timganiev.com/log"
+
 education:
   - institution: "Kazan National Research Technical University"
     degree: "B.S. in Computer Science"
@@ -73,61 +79,49 @@ education:
       start: "Sep 2014"
       end: "Aug 2018"
 
-projects:
-  - name: "timganiev.com/log"
-    description: "Technical blog"
-    dates:
-      start: "2025"
-      end: "Present"
-    bullets:
-      - "Technical posts and annotated implementations on post-training, agent systems, and interpretability."
-    links:
-      website: "timganiev.com/log"
-
 skills:
-  - category: "Agent Systems"
+  - category: "Agent Systems & Evals"
     items:
       - "agent runtimes"
       - "tool execution"
-      - "memory & context"
+      - "long-term memory"
       - "evaluation harnesses"
-      - "background workflows"
+      - "RL environments"
+      - "MCP"
       - "Langfuse"
       - "LangSmith"
-      - "MCP"
-      - "WebSockets"
-  - category: "Post-Training & ML"
+  - category: "Post-Training & Interp"
     items:
       - "PyTorch"
       - "Transformers"
-      - "DPO"
-      - "RLHF"
-      - "SFT"
       - "TRL"
       - "PEFT"
-      - "preference modeling"
+      - "LoRA"
+      - "SFT"
+      - "DPO"
+      - "GRPO"
+      - "RLHF"
+      - "neuron ablation"
+      - "Jacobian lens"
       - "safety alignment"
-      - "adversarial evaluation"
   - category: "Inference & Systems"
     items:
       - "vLLM"
+      - "llama.cpp"
       - "DeepSpeed"
       - "FSDP"
       - "quantization"
       - "distillation"
-      - "distributed serving"
       - "ONNX Runtime"
+      - "Modal"
+      - "Docker"
   - category: "Software & Data"
     items:
       - "Python"
       - "TypeScript"
-      - "SwiftUI"
       - "FastAPI"
-      - "React"
-      - "Electron"
-      - "Docker"
-      - "Redis"
       - "SQLite"
+      - "Redis"
       - "Qdrant"
       - "Neo4j"
       - "Linux"
